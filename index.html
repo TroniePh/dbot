@@ -91,7 +91,7 @@ footer .wrap{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px}
 footer h4{font:600 13px Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:0 0 12px}
 footer a{display:block;margin-bottom:8px}footer a:hover{color:var(--ink)}
 .legal{border-top:1px solid var(--line);margin-top:36px;padding-top:20px;font-size:13px;grid-column:1/-1}
-.vip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.vip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
 .plan-card{background:var(--panel);border:1px solid var(--line);padding:22px 20px;cursor:pointer;text-align:left;transition:border-color .18s,transform .18s;position:relative;color:var(--ink);font:inherit}
 .plan-card:hover{border-color:#5a504b;transform:translateY(-2px)}
 .plan-card.active{border-color:var(--red2);box-shadow:0 0 0 1px var(--red2),0 18px 40px rgba(192,57,47,.18)}
@@ -194,6 +194,18 @@ footer a{display:block;margin-bottom:8px}footer a:hover{color:var(--ink)}
       <div class="pname">1 Tháng</div>
       <div class="pprice">100.000đ</div>
       <div class="psub">30 ngày · chỉ ~3.3k/ngày</div>
+    </button>
+    <button type="button" class="plan-card" data-plan="quarter" data-price="249000" data-label="Premium 3 Tháng (90 ngày)">
+      <div class="badge">Ưu đãi 17%</div>
+      <div class="pname">3 Tháng</div>
+      <div class="pprice">249.000đ</div>
+      <div class="psub">90 ngày · chỉ ~83k/tháng</div>
+    </button>
+    <button type="button" class="plan-card" data-plan="halfyear" data-price="469000" data-label="Premium 6 Tháng (180 ngày)">
+      <div class="badge">Ưu đãi 22%</div>
+      <div class="pname">6 Tháng</div>
+      <div class="pprice">469.000đ</div>
+      <div class="psub">180 ngày · chỉ ~78k/tháng</div>
     </button>
     <button type="button" class="plan-card" data-plan="year" data-price="899000" data-label="Premium 1 Năm (365 ngày)">
       <div class="badge">Tiết kiệm</div>
