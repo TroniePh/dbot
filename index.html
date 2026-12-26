@@ -377,7 +377,7 @@ fetch('https://api.github.com/repos/TroniePh/dbot/releases?per_page=4').then(fun
       if(!res||!res.ok){setMsg((res&&res.message)||'Không tạo được đơn hàng.','err');return;}
       currentOrder=res.orderCode;
       activeOrderAmount=Number(res.amount)||selectedAmount;
-      qrImg.src=res.qrUrl||('https://img.vietqr.io/image/MB-379997999-compact2.png?amount='+res.amount+'&addInfo='+encodeURIComponent(res.orderCode)+'&accountName=PHAM%20QUOC%20DUY');
+      qrImg.src=res.qrUrl||('https://qr.sepay.vn/img?bank=MBBank&acc=379997999&template=compact&amount='+res.amount+'&des='+encodeURIComponent(res.orderCode));
       qrAmt.textContent=fmtVnd(res.amount);
       qrNote.textContent=res.orderCode;
       qrEmpty.style.display='none';
