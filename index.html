@@ -30,29 +30,8 @@ h1,h2,h3,.disp{font-family:Oswald,"Arial Narrow",Arial,sans-serif;text-transform
 .hero{position:relative;min-height:0;padding:0 0 70px;overflow:hidden;text-align:center;background:
   radial-gradient(900px 500px at 78% 30%,rgba(192,57,47,.22),transparent 60%),
   repeating-linear-gradient(135deg,#131110 0 2px,#0f0e0d 2px 14px)}
-.hero .scene{position:relative;width:100%;height:min(56.3vw,720px);overflow:hidden;container-type:size}
-.hero .stage{position:absolute;left:0;width:100%;aspect-ratio:1672/941;top:calc((100cqh - 100cqw * 941 / 1672) * .3);transform-origin:62% 42%;animation:hIn 2.2s cubic-bezier(.2,.7,.2,1) both,hDrift 26s ease-in-out 2.2s infinite alternate}
-.hero .bg{width:100%;height:100%;display:block}
-.hero .fx{position:absolute;pointer-events:none}
-.hero .flag{left:41.87%;top:12.75%;width:20.93%;height:26.57%;background:url(img/hero.jpg) 52.95% 17.37%/477.71% 376.4% no-repeat;
-  clip-path:polygon(12.9% 11.2%,40% 14%,57.1% 24%,80% 32%,98.6% 44%,88.6% 50%,68.6% 55.2%,60% 63.2%,48.6% 74%,31.4% 86%,11.4% 96.8%,3.4% 92%,11.4% 16%);filter:url(#hwave)}
-.hero .moon{left:58%;top:-2%;width:30%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(255,170,90,.55),rgba(255,110,50,.18) 55%,transparent);mix-blend-mode:screen;animation:hPulse 5s ease-in-out infinite}
-.hero .gate{left:78.5%;top:24%;width:6%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(255,215,120,.9),transparent);mix-blend-mode:screen;animation:hFlick 3.1s steps(9) infinite}
-.hero .logo-fx{left:34%;top:24%;width:56%;height:46%;background:url(img/hero.jpg) 77.27% 44.44%/178.57% 217.39% no-repeat;filter:brightness(2.6) saturate(1.2) contrast(1.05);-webkit-mask:linear-gradient(105deg,transparent 42%,#000 50%,transparent 58%) 100% 0/300% 100% no-repeat,radial-gradient(closest-side,#000 70%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(105deg,transparent 42%,#000 50%,transparent 58%) 100% 0/300% 100% no-repeat,radial-gradient(closest-side,#000 70%,transparent);mask-composite:intersect;animation:hShine 7s cubic-bezier(.5,0,.3,1) 2.4s infinite both}
-.hero .fog{left:-20%;width:140%;bottom:0;height:45%;background:radial-gradient(40% 60% at 25% 80%,rgba(120,40,30,.35),transparent 70%),radial-gradient(35% 50% at 70% 90%,rgba(90,30,25,.3),transparent 70%);animation:hFog 30s ease-in-out infinite alternate;mix-blend-mode:screen}
-.hero canvas.fx{left:0;top:0;width:100%;height:100%}
-.hero .wrap>*{animation:hUp 1s cubic-bezier(.2,.7,.2,1) both}
-.hero .wrap>:nth-child(2){animation-delay:.12s}.hero .wrap>:nth-child(3){animation-delay:.24s}.hero .wrap>:nth-child(4){animation-delay:.36s}.hero .wrap>:nth-child(5){animation-delay:.48s}
-.hero .logo-fx:after{content:"";position:absolute;inset:0;background:rgba(255,245,235,.85);mix-blend-mode:overlay}
-@keyframes hIn{from{opacity:0;transform:scale(1.14);filter:brightness(.3) blur(6px)}to{opacity:1;transform:scale(1.02);filter:none}}
-@keyframes hDrift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.08) translate(-1.2%,-.8%)}}
-@keyframes hPulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
-@keyframes hFlick{0%,100%{opacity:.6}20%{opacity:.85}35%{opacity:.5}60%{opacity:.95}80%{opacity:.7}}
-@keyframes hShine{0%{-webkit-mask-position:100% 0,0 0;mask-position:100% 0,0 0}45%,100%{-webkit-mask-position:0 0,0 0;mask-position:0 0,0 0}}
-@keyframes hFog{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
-@keyframes hUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.hero .stage{animation:hDrift 26s ease-in-out infinite alternate}.hero .wrap>*{animation:none}}
-.hero:after{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:min(56.3vw,720px);background:linear-gradient(0deg,var(--bg) 0%,rgba(13,12,11,.2) 34%,transparent 60%),linear-gradient(180deg,rgba(13,12,11,.55),transparent 22%);pointer-events:none}
+.hero .bg{position:relative;width:100%;height:min(56.3vw,720px);object-fit:cover;object-position:center 30%;display:block}
+.hero:after{content:"";position:absolute;left:0;right:0;top:0;height:min(56.3vw,720px);background:linear-gradient(0deg,var(--bg) 0%,rgba(13,12,11,.2) 34%,transparent 60%),linear-gradient(180deg,rgba(13,12,11,.55),transparent 22%);pointer-events:none}
 .hero .wrap{position:relative;z-index:2;margin-top:-90px;display:flex;flex-direction:column;align-items:center}
 .tag{display:inline-flex;gap:10px;align-items:center;font:600 13px Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(210,168,90,.4);padding:6px 12px;margin-bottom:22px}
 .tag b{width:7px;height:7px;background:var(--gold);border-radius:50%}
@@ -112,51 +91,68 @@ footer .wrap{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px}
 footer h4{font:600 13px Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:0 0 12px}
 footer a{display:block;margin-bottom:8px}footer a:hover{color:var(--ink)}
 .legal{border-top:1px solid var(--line);margin-top:36px;padding-top:20px;font-size:13px;grid-column:1/-1}
+.vip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.plan-card{background:var(--panel);border:1px solid var(--line);padding:22px 20px;cursor:pointer;text-align:left;transition:border-color .18s,transform .18s;position:relative;color:var(--ink);font:inherit}
+.plan-card:hover{border-color:#5a504b;transform:translateY(-2px)}
+.plan-card.active{border-color:var(--red2);box-shadow:0 0 0 1px var(--red2),0 18px 40px rgba(192,57,47,.18)}
+.plan-card .badge{display:inline-block;font:600 11px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(210,168,90,.4);padding:2px 8px;margin-bottom:10px}
+.plan-card .pname{font:700 22px Oswald,sans-serif;text-transform:uppercase;margin:0 0 4px}
+.plan-card .pprice{font:700 28px Oswald,sans-serif;color:var(--red2);line-height:1.1}
+.plan-card .psub{font-size:13px;color:var(--muted);margin-top:6px}
+.vip-box{background:var(--panel);border:1px solid var(--line);padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.vip-form label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.vip-form input{width:100%;background:var(--bg);border:1px solid #3c3531;color:var(--ink);padding:12px 14px;font:15px inherit;outline:none;margin-bottom:14px}
+.vip-form input:focus{border-color:var(--red2)}
+.vip-btn{width:100%;border:0;background:var(--red);color:#fff;font:700 16px Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:14px 20px;cursor:pointer}
+.vip-btn:hover{background:var(--red2)}.vip-btn:disabled{opacity:.6;cursor:wait}
+.vip-msg{margin-top:12px;padding:10px 12px;font-size:14px;border-left:3px solid var(--muted);background:var(--bg2);color:var(--ink);display:none}
+.vip-msg.ok{border-color:#4caf50;color:#9be7a0;background:rgba(46,125,50,.15)}
+.vip-msg.err{border-color:var(--red2);color:#ff9e96;background:rgba(192,57,47,.15)}
+.vip-msg.wait{border-color:var(--gold);color:#f3d28f;background:rgba(210,168,90,.12)}
+.qr-wrap{background:var(--bg);border:1px solid var(--line);padding:20px;text-align:center}
+.qr-img{width:240px;max-width:100%;margin:0 auto 14px;border-radius:8px;background:#fff;padding:8px}
+.qr-rows{text-align:left;font-size:14px;display:grid;gap:8px}
+.qr-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;background:var(--bg2);border:1px solid var(--line)}
+.qr-row b{color:#fff;font-family:Consolas,monospace;font-size:14px}
+.copy-btn{border:1px solid #4a433e;background:transparent;color:var(--gold);font-size:12px;padding:4px 9px;cursor:pointer}
+.copy-btn:hover{border-color:var(--gold)}
 @media(max-width:980px){.row{grid-template-columns:1fr}.hero .wrap{margin-top:-30px}.row.flip .txt{order:0}.frame{transform:none}h1{font-size:46px}h2{font-size:32px}
- .strip .wrap,.cards{grid-template-columns:1fr 1fr}.strip div:nth-child(3){border-left:0}.top nav{display:none}.head{display:block}.head p{margin-top:12px}
- .world .g{grid-template-columns:1fr}.world img{height:200px}.rel{grid-template-columns:1fr;gap:8px}footer .wrap{grid-template-columns:1fr}.hero{padding-top:120px;min-height:0}.hero:after{top:120px}section{padding:64px 0}.row{margin-bottom:64px;gap:28px}}
-@media(max-width:560px){.cards,.strip .wrap{grid-template-columns:1fr}.strip div{border-left:0;border-top:1px solid var(--line)}.strip div:first-child{border-top:0}h1{font-size:38px}}
+ .strip .wrap,.cards,.vip-grid{grid-template-columns:1fr 1fr}.vip-box{grid-template-columns:1fr}.strip div:nth-child(3){border-left:0}.top nav{display:none}.head{display:block}.head p{margin-top:12px}
+ .world .g{grid-template-columns:1fr}.world img{height:200px}.rel{grid-template-columns:1fr;gap:8px}footer .wrap{grid-template-columns:1fr}.hero{padding-top:120px;min-height:0}section{padding:64px 0}.row{margin-bottom:64px;gap:28px}}
+@media(max-width:560px){.cards,.strip .wrap,.vip-grid{grid-template-columns:1fr}.strip div{border-left:0;border-top:1px solid var(--line)}.strip div:first-child{border-top:0}h1{font-size:38px}}
 </style>
 </head>
 <body>
 <div class="top" id="top"><div class="wrap">
   <a class="logo" href="#"><img src="img/logo.png" alt="">dBot</a>
-  <nav><a href="#tinh-nang">Tính năng</a><a href="#bat-dau">Bắt đầu</a><a href="#cap-nhat">Cập nhật</a><a href="#hoi-dap">Hỏi đáp</a><a href="https://fb.com/neull" target="_blank" rel="noopener">Hỗ trợ</a></nav>
+  <nav><a href="#tinh-nang">Tính năng</a><a href="#nang-cap-vip">Gói Premium</a><a href="#bat-dau">Bắt đầu</a><a href="#cap-nhat">Cập nhật</a><a href="#hoi-dap">Hỏi đáp</a><a href="https://fb.com/neull" target="_blank" rel="noopener">Hỗ trợ</a></nav>
   <a class="cta" data-dl href="https://github.com/TroniePh/dbot/releases/latest"><span>Tải về</span></a>
 </div></div>
 
 <header class="hero">
-  <div class="scene"><div class="stage">
-    <img class="bg" src="img/hero.jpg" alt="dBot — Silkroad Bot">
-    <div class="fx moon"></div><div class="fx gate"></div><div class="fx flag"></div>
-    <div class="fx logo-fx"></div><div class="fx fog"></div>
-    <canvas class="fx" id="embers"></canvas>
-  </div></div>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hwave" x="-5%" y="-5%" width="110%" height="110%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.035" numOctaves="2" seed="7"><animate attributeName="baseFrequency" dur="5s" values="0.012 0.035;0.016 0.042;0.012 0.035" repeatCount="indefinite"/></feTurbulence>
-    <feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+  <img class="bg" src="img/hero.jpg" alt="dBot — Silkroad Bot">
   <div class="wrap">
-      <div class="tag"><b></b><span id="tagver">Miễn phí · Windows</span></div>
+      <div class="tag"><b></b><span id="tagver">Bản Thường miễn phí · Premium từ 40k · Windows</span></div>
       <h1>Bot Silkroad <em>trọn gói</em><br>cho dân cày Việt</h1>
-      <p class="lead">Luyện cấp, buff nhóm, chạy trade, PvP và quản lý cả dàn acc trong một phần mềm tiếng Việt. Cài một lần, có bản mới là tự báo.</p>
+      <p class="lead">Luyện cấp, buff nhóm miễn phí cho mọi tài khoản. Mở gói Premium tự động qua VietQR để dùng Auto Trade, Săn boss, Săn hàng, Auto Hunter và PvP.</p>
       <div class="btns">
         <a class="dl" data-dl href="https://github.com/TroniePh/dbot/releases/latest"><strong data-dltext>Tải dBot miễn phí</strong><small id="dlmeta">Windows 10 / 11 · khoảng 64 MB</small></a>
-        <a class="sec" href="#tinh-nang">Xem tính năng</a>
+        <a class="sec" href="#nang-cap-vip">Mua gói Premium (VietQR)</a>
       </div>
-      <div class="trust"><span>Dùng thử ngay, không cần thẻ</span><span>Tự động cập nhật</span><span>Tài khoản game lưu mã hóa trên máy bạn</span></div>
+      <div class="trust"><span>Tạo tài khoản &amp; farm miễn phí</span><span>Kích hoạt Premium tự động qua MB Bank</span><span>Tài khoản game lưu mã hóa trên máy bạn</span></div>
   </div>
 </header>
 
 <div class="strip"><div class="wrap">
-  <div><b>0 đồng</b><span>Miễn phí sử dụng</span></div>
-  <div><b>3 ngày</b><span>Dùng thử ngay khi đăng ký</span></div>
-  <div><b>3 máy</b><span>Cho mỗi tài khoản dBot</span></div>
+  <div><b>Miễn phí</b><span>Đăng nhập, cài đặt &amp; farm đồ</span></div>
+  <div><b>Từ 40k</b><span>4 gói Premium: Tuần / Tháng / Năm / Trọn đời</span></div>
+  <div><b>Tự động 24/7</b><span>Quét VietQR MB Bank mở Premium ngay</span></div>
   <div><b id="stver">Luôn mới</b><span>Cập nhật tự động</span></div>
 </div></div>
 
 <section id="tinh-nang"><div class="wrap">
   <div class="head"><div><div class="eyebrow">Tính năng</div><h2>Một phần mềm,<br>đủ mọi việc treo máy</h2></div>
-  <p>Mọi thứ dưới đây đều có trong bản đang phát hành. Không có gói nâng cấp, không có tính năng khóa.</p></div>
+  <p>Gói Thường (Free) cho phép đăng nhập, cài đặt và farm/train đồ miễn phí. Gói Premium mở toàn bộ Auto Trade, Săn boss, Săn hàng, Auto Hunter &amp; PvP.</p></div>
 
   <div class="row">
     <div class="txt"><div class="num">01</div><h3>Luyện cấp &amp; buff nhóm</h3>
@@ -182,12 +178,76 @@ footer a{display:block;margin-bottom:8px}footer a:hover{color:var(--ink)}
 
 
 
-<section class="dark" id="bat-dau"><div class="wrap">
+<section class="dark" id="nang-cap-vip"><div class="wrap">
+  <div class="head"><div><div class="eyebrow">Nâng cấp Premium tự động</div><h2>Quét VietQR,<br>kích hoạt ngay lập tức</h2></div>
+  <p>Mở Auto Trade, Săn boss, Săn hàng, Auto Hunter, PvP &amp; Ghost Combo. Chuyển khoản đúng nội dung vào MB Bank <b>379997999</b> — hệ thống tự động cộng gói sau vài giây.</p></div>
+
+  <div class="vip-grid" id="vipPlans">
+    <button type="button" class="plan-card" data-plan="week" data-price="40000" data-label="Premium 1 Tuần (7 ngày)">
+      <div class="badge">Trải nghiệm</div>
+      <div class="pname">1 Tuần</div>
+      <div class="pprice">40.000đ</div>
+      <div class="psub">7 ngày · đầy đủ tính năng Premium</div>
+    </button>
+    <button type="button" class="plan-card active" data-plan="month" data-price="100000" data-label="Premium 1 Tháng (30 ngày)">
+      <div class="badge">Phổ biến</div>
+      <div class="pname">1 Tháng</div>
+      <div class="pprice">100.000đ</div>
+      <div class="psub">30 ngày · chỉ ~3.3k/ngày</div>
+    </button>
+    <button type="button" class="plan-card" data-plan="year" data-price="899000" data-label="Premium 1 Năm (365 ngày)">
+      <div class="badge">Tiết kiệm</div>
+      <div class="pname">1 Năm</div>
+      <div class="pprice">899.000đ</div>
+      <div class="psub">365 ngày · rẻ hơn 25%</div>
+    </button>
+    <button type="button" class="plan-card" data-plan="lifetime" data-price="2999000" data-label="Premium Trọn đời (Vĩnh viễn)">
+      <div class="badge">Đặc quyền</div>
+      <div class="pname">Trọn đời</div>
+      <div class="pprice">2.999.000đ</div>
+      <div class="psub">Dùng vĩnh viễn không cần gia hạn</div>
+    </button>
+  </div>
+
+  <div class="vip-box">
+    <div class="vip-form">
+      <h3 style="font-size:24px;margin:0 0 10px">Thanh toán trực tuyến qua MB Bank</h3>
+      <p style="color:var(--muted);font-size:14px;margin:0 0 16px">Nhập tên tài khoản dBot bạn đã tạo trong phần mềm (hoặc có thể mua thẳng ngay trong cửa sổ <b>Tài khoản dBot</b> bên trong ứng dụng dBot).</p>
+      <label for="vipUser">Tên tài khoản dBot</label>
+      <input id="vipUser" type="text" maxlength="24" placeholder="Ví dụ: khach01" autocomplete="username">
+      <label for="vipPlanLabel">Gói đang chọn</label>
+      <input id="vipPlanLabel" type="text" readonly value="Premium 1 Tháng (30 ngày) — 100.000đ">
+      <button type="button" class="vip-btn" id="vipCreateBtn">Tạo mã QR VietQR</button>
+      <div class="vip-msg" id="vipStatusMsg"></div>
+      <p style="color:var(--muted);font-size:13px;margin:14px 0 0">Nếu đang còn hạn Premium cũ, hệ thống tự động <b>cộng dồn ngày mới</b> vào hạn hiện tại. Cần hỗ trợ giao dịch? Nhắn <a href="https://fb.com/neull" target="_blank" rel="noopener" style="color:var(--gold)">fb.com/neull</a>.</p>
+    </div>
+
+    <div class="qr-wrap" id="vipQrPanel">
+      <div id="vipQrEmpty" style="color:var(--muted);padding:34px 12px;font-size:14px">Chọn gói Premium ở trên, nhập tên tài khoản dBot rồi bấm <b>Tạo mã QR VietQR</b> để lấy mã chuyển khoản MB Bank <b>379997999</b>.</div>
+      <div id="vipQrActive" style="display:none">
+        <img id="vipQrImg" class="qr-img" src="" alt="Mã VietQR MB Bank 379997999">
+        <div class="qr-rows">
+          <div class="qr-row"><span>Ngân hàng</span><b>MB Bank (970422)</b></div>
+          <div class="qr-row"><span>Chủ tài khoản</span><b>PHAM QUOC DUY</b></div>
+          <div class="qr-row"><span>Số tài khoản</span><span><b id="qrAcc">379997999</b> <button type="button" class="copy-btn" data-copy="qrAcc">Copy</button></span></div>
+          <div class="qr-row"><span>Số tiền</span><span><b id="qrAmt">100.000 đ</b> <button type="button" class="copy-btn" id="copyAmtBtn">Copy</button></span></div>
+          <div class="qr-row"><span>Nội dung CK</span><span><b id="qrNote">DBOT...</b> <button type="button" class="copy-btn" data-copy="qrNote">Copy</button></span></div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button type="button" class="copy-btn" id="vipCheckNowBtn" style="padding:8px 14px;font-size:13px">Kiểm tra thanh toán ngay</button>
+        </div>
+        <div style="margin-top:8px;font-size:12px;color:var(--muted)">Giữ nguyên nội dung chuyển khoản để tự động mở khóa Premium trong 5–30 giây sau khi MB Bank báo nhận tiền.</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="bat-dau"><div class="wrap">
   <div class="head"><div><div class="eyebrow">Bắt đầu</div><h2>Ba bước là chạy</h2></div><p>Từ lúc tải về tới lúc bot đánh con quái đầu tiên mất vài phút.</p></div>
   <div class="cards">
     <div class="card"><div class="n">01</div><h3>Tải và cài đặt</h3><p>Tải bộ cài rồi chạy. Windows có thể hỏi xác nhận vì bộ cài chưa có chữ ký số.</p></div>
-    <div class="card"><div class="n">02</div><h3>Tạo tài khoản dBot</h3><p>Mở dBot, chọn "Tạo tài khoản mới". Dùng thử được ngay 3 ngày, tối đa 3 máy.</p></div>
-    <div class="card"><div class="n">03</div><h3>Gia hạn miễn phí</h3><p>Nhắn <a href="https://fb.com/neull" target="_blank" rel="noopener" style="color:var(--gold)">fb.com/neull</a> kèm tên tài khoản dBot để được gia hạn.</p></div>
+    <div class="card"><div class="n">02</div><h3>Tạo tài khoản dBot</h3><p>Mở dBot, chọn "Tạo tài khoản mới". Dùng gói Thường miễn phí ngay lập tức, tối đa 3 máy.</p></div>
+    <div class="card"><div class="n">03</div><h3>Mở Premium tự động (tùy chọn)</h3><p>Chọn gói Premium ngay tại <a href="#nang-cap-vip" style="color:var(--gold)">trang web này</a> hoặc trong dBot, quét VietQR MB Bank 379997999 để kích hoạt tức thì.</p></div>
   </div>
 </div></section>
 
@@ -199,7 +259,8 @@ footer a{display:block;margin-bottom:8px}footer a:hover{color:var(--ink)}
 <section class="dark" id="hoi-dap"><div class="wrap">
   <div class="head"><div><div class="eyebrow">Hỏi đáp</div><h2>Câu hỏi thường gặp</h2></div></div>
   <div class="faq">
-    <details><summary>dBot có thu phí không?</summary><p>Không. dBot phát miễn phí. Tài khoản dBot chỉ dùng để quản lý người dùng và gia hạn.</p></details>
+    <details><summary>dBot có bản miễn phí không?</summary><p>Có. Gói Thường (Free) miễn phí để đăng nhập, cài đặt và farm/train đồ. Các tính năng nâng cao (Auto Trade, Săn boss, Săn hàng, Auto Hunter, PvP / Ghost Combo) thuộc gói Premium (từ 40.000đ/tuần, tự động mở khóa qua VietQR).</p></details>
+    <details><summary>Quét VietQR bao lâu thì nhận được Premium?</summary><p>Ngay sau khi tài khoản MB Bank 379997999 nhận tiền đúng số tiền và đúng mã đơn trong nội dung chuyển khoản, hệ thống tự động kích hoạt gói Premium cho tài khoản dBot (thường 5–60 giây) mà không cần chờ duyệt tay.</p></details>
     <details><summary>Tài khoản game của tôi có an toàn không?</summary><p>Tài khoản và mật khẩu game được lưu mã hóa trên máy của bạn, theo người dùng Windows, và không được gửi đi đâu. Tài khoản dBot là tài khoản riêng, không liên quan tới tài khoản game.</p></details>
     <details><summary>Cập nhật bản mới thế nào?</summary><p>Bản cài bằng bộ cài sẽ tự báo khi có bản mới; bấm cập nhật là xong. Bạn cũng có thể tải lại ở trang này bất cứ lúc nào.</p></details>
     <details><summary>Tôi quên mật khẩu tài khoản dBot?</summary><p>Nhắn fb.com/neull kèm tên tài khoản để được đặt lại.</p></details>
@@ -220,26 +281,6 @@ footer a{display:block;margin-bottom:8px}footer a:hover{color:var(--ink)}
 </div></footer>
 
 <script>
-(function(){
-  var c=document.getElementById('embers');if(!c)return;
-  var x=c.getContext('2d'),w=0,h=0,dpr=Math.min(devicePixelRatio||1,2),ps=[],on=true,raf=0,last=0;
-  function size(){w=c.clientWidth;h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0);
-    var n=Math.round(Math.min(90,w/14));while(ps.length<n)ps.push(make(true));ps.length=n}
-  function make(any){return{x:Math.random()*w,y:any?Math.random()*h:h+10,r:.6+Math.random()*1.9,v:.25+Math.random()*.7,
-    s:Math.random()*6.28,k:.4+Math.random()*1.2,a:.35+Math.random()*.6,hue:8+Math.random()*30}}
-  function tick(t){raf=0;if(!on)return;var dt=Math.min(50,t-(last||t))/16.7;last=t;
-    x.clearRect(0,0,w,h);x.globalCompositeOperation='lighter';
-    for(var i=0;i<ps.length;i++){var p=ps[i];p.y-=p.v*dt;p.s+=.02*dt;p.x+=Math.sin(p.s)*.35*p.k*dt;
-      if(p.y<-10){ps[i]=make(false);continue}
-      var f=p.a*Math.min(1,p.y/(h*.35))*(.75+.25*Math.sin(t/180+p.s*4)),g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);
-      g.addColorStop(0,'hsla('+p.hue+',100%,70%,'+f+')');g.addColorStop(1,'hsla('+p.hue+',100%,50%,0)');
-      x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*4,0,6.283);x.fill()}
-    raf=requestAnimationFrame(tick)}
-  function go(){if(on&&!raf){last=0;raf=requestAnimationFrame(tick)}}
-  size();addEventListener('resize',size);
-  new IntersectionObserver(function(e){on=e[0].isIntersecting&&!document.hidden;go()}).observe(c);
-  document.addEventListener('visibilitychange',function(){on=!document.hidden;go()});go();
-})();
 addEventListener('scroll',function(){document.getElementById('top').classList.toggle('solid',scrollY>40)});
 fetch('https://api.github.com/repos/TroniePh/dbot/releases?per_page=4').then(function(r){return r.ok?r.json():[]}).then(function(list){
   list=(list||[]).filter(function(x){return !x.draft&&!x.prerelease});
@@ -262,6 +303,114 @@ fetch('https://api.github.com/repos/TroniePh/dbot/releases?per_page=4').then(fun
     l.appendChild(b);l.appendChild(t);row.appendChild(l);row.appendChild(p);log.appendChild(row);
   });
 }).catch(function(){document.getElementById('log').textContent='Chưa lấy được danh sách bản phát hành.'});
+
+(function(){
+  var API_URL='https://script.google.com/macros/s/AKfycbz4ykFCe_VvtqHJ7QozWZt7WPa6rgyTV9o98IWk1lrmWnZHLAZDod3-Bs2uc-VZ6wFI/exec';
+  var selectedPlan='month', selectedAmount=100000, activeOrderAmount=100000, currentOrder='', pollTimer=null;
+  var cards=document.querySelectorAll('.plan-card');
+  var userEl=document.getElementById('vipUser');
+  var planLabelEl=document.getElementById('vipPlanLabel');
+  var btnCreate=document.getElementById('vipCreateBtn');
+  var msgEl=document.getElementById('vipStatusMsg');
+  var qrEmpty=document.getElementById('vipQrEmpty');
+  var qrActive=document.getElementById('vipQrActive');
+  var qrImg=document.getElementById('vipQrImg');
+  var qrAmt=document.getElementById('qrAmt');
+  var qrNote=document.getElementById('qrNote');
+  var checkBtn=document.getElementById('vipCheckNowBtn');
+
+  function fmtVnd(n){return Number(n||0).toLocaleString('vi-VN')+' đ';}
+  function setMsg(text,cls){
+    msgEl.textContent=text||'';
+    msgEl.className='vip-msg'+(cls?' '+cls:'');
+    msgEl.style.display=text?'block':'none';
+  }
+  function selectCard(card){
+    if(!card)return;
+    cards.forEach(function(c){c.classList.remove('active')});
+    card.classList.add('active');
+    selectedPlan=card.getAttribute('data-plan');
+    selectedAmount=Number(card.getAttribute('data-price'));
+    planLabelEl.value=card.getAttribute('data-label')+' — '+fmtVnd(selectedAmount);
+  }
+  cards.forEach(function(c){c.addEventListener('click',function(){selectCard(c);});});
+
+  var qs=new URLSearchParams(location.search);
+  if(qs.get('user'))userEl.value=qs.get('user');
+  if(qs.get('plan')){
+    var match=document.querySelector('.plan-card[data-plan="'+qs.get('plan').replace(/[^a-z]/g,'')+'"]');
+    if(match)selectCard(match);
+  }
+
+  function callApi(payload){
+    return fetch(API_URL,{
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify(payload)
+    }).then(function(r){return r.json();});
+  }
+
+  function stopPoll(){if(pollTimer){clearInterval(pollTimer);pollTimer=null;}}
+  function checkOrder(){
+    if(!currentOrder)return;
+    callApi({action:'checkOrder',orderCode:currentOrder}).then(function(res){
+      if(!res||!res.ok)return;
+      if(res.paid){
+        stopPoll();
+        var exp=res.premiumExpires?('Đến '+new Date(res.premiumExpires).toLocaleDateString('vi-VN')):'Vĩnh viễn';
+        setMsg('Thanh toán thành công! Tài khoản '+res.username+' đã mở khóa gói Premium ('+exp+'). Mở lại hoặc bấm Kiểm tra trong dBot để sử dụng ngay.','ok');
+      }else if(res.status==='expired'){
+        stopPoll();
+        setMsg('Đơn '+res.orderCode+' đã hết hạn chờ thanh toán. Bấm Tạo mã QR VietQR để tạo đơn mới.','err');
+      }
+    }).catch(function(){});
+  }
+
+  btnCreate.addEventListener('click',function(){
+    var username=String(userEl.value||'').trim();
+    if(!username){setMsg('Vui lòng nhập tên tài khoản dBot của bạn.','err');userEl.focus();return;}
+    stopPoll();
+    btnCreate.disabled=true;
+    setMsg('Đang tạo mã đơn & VietQR…','wait');
+    callApi({action:'createOrder',username:username,plan:selectedPlan,source:'web'}).then(function(res){
+      btnCreate.disabled=false;
+      if(!res||!res.ok){setMsg((res&&res.message)||'Không tạo được đơn hàng.','err');return;}
+      currentOrder=res.orderCode;
+      activeOrderAmount=Number(res.amount)||selectedAmount;
+      qrImg.src=res.qrUrl||('https://img.vietqr.io/image/MB-379997999-compact2.png?amount='+res.amount+'&addInfo='+encodeURIComponent(res.orderCode)+'&accountName=PHAM%20QUOC%20DUY');
+      qrAmt.textContent=fmtVnd(res.amount);
+      qrNote.textContent=res.orderCode;
+      qrEmpty.style.display='none';
+      qrActive.style.display='block';
+      if(res.paid){
+        checkOrder();
+        return;
+      }
+      setMsg('Đơn '+res.orderCode+' đã sẵn sàng. Quét QR bên phải — trang sẽ tự kiểm tra mỗi 4 giây.','wait');
+      pollTimer=setInterval(checkOrder,4000);
+    }).catch(function(){
+      btnCreate.disabled=false;
+      setMsg('Không kết nối được máy chủ tài khoản. Vui lòng thử lại sau ít giây.','err');
+    });
+  });
+
+  checkBtn.addEventListener('click',function(){checkOrder();});
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var el=document.getElementById(b.getAttribute('data-copy'));
+      if(!el||!navigator.clipboard)return;
+      navigator.clipboard.writeText(el.textContent.trim()).then(function(){
+        var old=b.textContent;b.textContent='Đã chép';setTimeout(function(){b.textContent=old;},1200);
+      });
+    });
+  });
+  document.getElementById('copyAmtBtn').addEventListener('click',function(){
+    var b=this;if(!navigator.clipboard)return;
+    navigator.clipboard.writeText(String(activeOrderAmount)).then(function(){
+      var old=b.textContent;b.textContent='Đã chép';setTimeout(function(){b.textContent=old;},1200);
+    });
+  });
+})();
 </script>
 </body>
 </html>
